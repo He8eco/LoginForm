@@ -17,11 +17,16 @@ export default function App() {
   const addTask = useCallback((title: string) => {
     const trimmed = title.trim();
     if (!trimmed) return;
-    setTasks(prev => [{ id: createId(), title: trimmed, completed: false }, ...prev]);
+    setTasks(prev => [
+      { id: createId(), title: trimmed, completed: false },
+      ...prev,
+    ]);
   }, []);
 
   const toggleTask = useCallback((id: TaskId) => {
-    setTasks(prev => prev.map(t => (t.id === id ? { ...t, completed: !t.completed } : t)));
+    setTasks(prev =>
+      prev.map(t => (t.id === id ? { ...t, completed: !t.completed } : t)),
+    );
   }, []);
 
   const deleteTask = useCallback((id: TaskId) => {
